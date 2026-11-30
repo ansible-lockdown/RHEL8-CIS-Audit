@@ -35,7 +35,7 @@ mount:
     title: 1.4.2 | Ensure access to bootloader config is configured | /boot/efi opts
     mountpoint: /boot/efi
     exists: true
-    opts:
+    vfs-opts:
     - 'fmask=0077'
     meta:
       server: 1

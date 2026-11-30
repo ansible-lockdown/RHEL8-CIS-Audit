@@ -1,6 +1,14 @@
 # Changes to RHEL8-CIS-Audit
 
 ## CIS Benchmark 4.0.0
+## November 2026 - RHEL 8.10 fixes
+
+- 1.2.1.3: gate now matches the remediation gate - rule toggle AND enable_repogpg AND not rhel_default_repo
+- vars - rhel8cis_enable_repogpg and rhel8cis_rhel_default_repo added
+- 1.4.1: user.cfg mode checked on legacy boot only, on UEFI the file sits on vfat and 1.4.2 checks the fmask
+- 1.4.2: /boot/efi fmask read from vfs-opts, where goss reports it
+- 5.3.1.1: dnf check-update uses timeout_ms
+
 ## November 2026 - QA fixes
 
 - run_audit.sh: OS name and version fall back when /etc/os-release is missing

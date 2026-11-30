@@ -7,6 +7,7 @@ command:
     title: 5.3.1.1 | Ensure latest version of pam is installed
     exec: dnf check-update pam
     exit-status: 0
+    timeout: {{ .Vars.timeout_ms }}
     stdout:
     - '!/^pam/'
     meta:

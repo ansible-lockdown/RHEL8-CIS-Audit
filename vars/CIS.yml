@@ -97,6 +97,8 @@ rhel8cis_rule_1_2_1_2: true
 rhel8cis_rule_1_2_1_3: true
 rhel8cis_rule_1_2_1_4: true
 rhel8cis_rule_1_2_1_5: true
+rhel8cis_enable_repogpg: true
+rhel8cis_rhel_default_repo: true
 
 rhel8cis_rule_1_2_2_1: true
 
