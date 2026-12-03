@@ -5,7 +5,7 @@
 file:
   sshd_clientalive:
     title: 5.1.9 | Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.rhel8cis_sshd_config_file }}
     exists: true
     contents:
     - '/(?i)^\s*ClientAliveInterval\s+[1-9][0-9]*\s*$/'

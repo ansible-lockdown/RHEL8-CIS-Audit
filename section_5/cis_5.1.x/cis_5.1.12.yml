@@ -5,7 +5,7 @@
 file:
   ssh_hostbased_auth:
     title: 5.1.12 | Ensure sshd HostbasedAuthentication is disabled | config
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.rhel8cis_sshd_config_file }}
     exists: true
     contents:
     - '/^HostbasedAuthentication no/'

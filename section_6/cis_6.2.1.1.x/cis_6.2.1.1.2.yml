@@ -16,7 +16,7 @@ command:
             perm="${perm#0}"
             if [ -f "$path" ]; then
               actual=$(stat -c "%a" "$path" 2>/dev/null)
-              if [[ -n "$actual" && "$actual" -gt 640 ]]; then
+              if [[ -n "$actual" ]] && (( 8#$actual & 8#7137 )); then
                 warn+=("File: $path | Perm: $actual (expected max: 640) | Defined in: $file")
               fi
             fi
@@ -26,13 +26,13 @@ command:
       if [ "${#warn[@]}" -eq 0 ]; then
         echo "No files with permissions more permissive than 0640."
       else
-        echo -e "REVIEW needed"
+        echo "REVIEW needed"
         printf "%s\n" "${warn[@]}"
       fi
     exit-status: 0
     stdout:
     - '/^No files with permissions more permissive than 0640./'
-    - '!/^REVIEW needed/'
+    - '!/^REVIEW needed$/'
     meta:
       server: 1
       workstation: 1

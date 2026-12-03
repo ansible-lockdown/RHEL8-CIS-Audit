@@ -15,14 +15,21 @@ mount:
       CIS_ID: 1.1.2.2.2
       NIST800-53R5: CM-7
       CCI: CCI-001764
-file:
+command:
   dev_shm_fstab_nodev_options:
-     title: 1.1.2.2.2 | Ensure nodev option set on /dev/shm partition
-     exists: true
-     path: /etc/fstab
-     contents:
-     - '/\s\/dev\/shm.*nodev/'
-     meta:
+    title: 1.1.2.2.2 | Ensure nodev option set on /dev/shm partition
+    exec: |
+      set -o pipefail
+      l_opts="$(findmnt --fstab -n -o OPTIONS /dev/shm)"
+      if [ -n "$l_opts" ] && ! grep -qw -- nodev <<< "$l_opts"; then
+        echo "FAIL: /etc/fstab /dev/shm entry lacks nodev: $l_opts"
+      fi
+      echo "check_done"
+    exit-status: 0
+    stdout:
+    - '/^check_done$/'
+    - '!/^FAIL:/'
+    meta:
       server: 1
       workstation: 1
       CIS_ID: 1.1.2.2.2

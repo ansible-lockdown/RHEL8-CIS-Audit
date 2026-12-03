@@ -5,17 +5,17 @@
 command:
   auditd_identity_cnf:
     title: 6.3.3.8 | Ensure events that modify user/group information are collected | conf check
-    exec: grep identity /etc/audit/rules.d/*.rules
+    exec: grep -h identity /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/^.*rules:-w /etc/group -p wa -k identity/'
-    - '/^.*rules:-w /etc/passwd -p wa -k identity/'
-    - '/^.*rules:-w /etc/gshadow -p wa -k identity/'
-    - '/^.*rules:-w /etc/shadow -p wa -k identity/'
-    - '/^.*rules:-w /etc/security/opasswd -p wa -k identity/'
-    - '/^.*rules:-w /etc/nsswitch.conf -p wa -k identity/'
-    - '/^.*rules:-w /etc/pam.conf -p wa -k identity/'
-    - '/^.*rules:-w /etc/pam.d -p wa -k identity/'
+    - '/^\s*-w /etc/group -p wa -k identity/'
+    - '/^\s*-w /etc/passwd -p wa -k identity/'
+    - '/^\s*-w /etc/gshadow -p wa -k identity/'
+    - '/^\s*-w /etc/shadow -p wa -k identity/'
+    - '/^\s*-w /etc/security/opasswd -p wa -k identity/'
+    - '/^\s*-w /etc/nsswitch.conf -p wa -k identity/'
+    - '/^\s*-w /etc/pam.conf -p wa -k identity/'
+    - '/^\s*-w /etc/pam.d -p wa -k identity/'
     meta:
       server: 2
       workstation: 2

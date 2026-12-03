@@ -2,14 +2,13 @@
 
 {{ if .Vars.rhel8cis_level_1 }}
   {{ if .Vars.rhel8cis_rule_7_2_2 }}
-command:
+file:
   nopasswd_shadow:
     title: 7.2.2 | Ensure /etc/shadow password fields are not empty
-    exec: cat /etc/shadow | cut -d ':' -f2
-    exit-status: 0
-    stdout:
-    - '/^(\*|\!|\$)/'
-    - '!/^$/'
+    path: /etc/shadow
+    exists: true
+    contents:
+    - '!/^[^:]+::/'
     meta:
       server: 1
       workstation: 1

@@ -1,6 +1,21 @@
 # Changes to RHEL8-CIS-Audit
 
 ## CIS Benchmark 4.0.0
+## December 2026 - QA fixes
+
+- 1.1.2.2.x - 1.1.2.7.x: fstab option checks ignore commented lines
+- 1.1.2.2.2, 1.1.2.2.3: /dev/shm without an fstab entry passes on the mount options
+- 1.8.6: XDMCP checked in the xdmcp section of custom.conf only
+- 2.1.22: skipped when rhel8cis_desktop_required
+- 5.1.x: sshd settings read from rhel8cis_sshd_config_file
+- 6.2.1.1.2: journald file modes compared as octal
+- 6.2.1.1.3: SystemKeepFree 500M, RuntimeKeepFree 50M
+- 6.3.3.x: rules file checks read every rules file, commented lines ignored
+- 6.3.3.x: auid minimum read from min_int_uid
+- 6.3.3.x: auid unset, -1 and 4294967295 accepted
+- 6.3.3.5: /etc/hostname watch checked
+- 7.2.2: empty password check reads /etc/shadow with a file test
+
 ## November 2026 - QA fixes
 
 - run_audit.sh: OS name and version fall back when /etc/os-release is missing
