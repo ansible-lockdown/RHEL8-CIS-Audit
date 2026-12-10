@@ -5,10 +5,10 @@
 command:
   auditd_usermod_cnf:
     title: 6.3.3.18 | Ensure successful and unsuccessful attempts to use the usermod command are collected | config
-    exec: grep usermod /etc/audit/rules.d/*.rules
+    exec: grep -h usermod /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/^.*rules:-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=(unset|4294967295) -k usermod/'
+    - '/^\s*-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -k usermod/'
     meta:
       server: 2
       workstation: 2
@@ -20,7 +20,7 @@ command:
     exec: auditctl -l | grep usermod
     exit-status: 0
     stdout:
-    - '/^-a always,exit -S all -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=-1 -F key=usermod/'
+    - '/^-a always,exit -S all -F path=/usr/sbin/usermod -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|-1|4294967295) -F key=usermod/'
     meta:
       server: 2
       workstation: 2

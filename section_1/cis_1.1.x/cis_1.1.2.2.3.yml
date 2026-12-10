@@ -15,14 +15,21 @@ mount:
       CIS_ID: 1.1.2.2.3
       NIST800-53R5: CM-7
       CCI: CCI-001764
-file:
+command:
   dev_shm_fstab_nosuid_options:
-     title: 1.1.2.2.3 | Ensure nosuid option set on /dev/shm partition
-     exists: true
-     path: /etc/fstab
-     contents:
-     - '/\s\/dev\/shm.*nosuid/'
-     meta:
+    title: 1.1.2.2.3 | Ensure nosuid option set on /dev/shm partition
+    exec: |
+      set -o pipefail
+      l_opts="$(findmnt --fstab -n -o OPTIONS /dev/shm)"
+      if [ -n "$l_opts" ] && ! grep -qw -- nosuid <<< "$l_opts"; then
+        echo "FAIL: /etc/fstab /dev/shm entry lacks nosuid: $l_opts"
+      fi
+      echo "check_done"
+    exit-status: 0
+    stdout:
+    - '/^check_done$/'
+    - '!/^FAIL:/'
+    meta:
       server: 1
       workstation: 1
       CIS_ID: 1.1.2.2.3

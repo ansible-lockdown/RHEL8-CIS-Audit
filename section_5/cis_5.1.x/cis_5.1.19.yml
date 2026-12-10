@@ -5,7 +5,7 @@
 file:
   sshd_maxsessions:
     title: 5.1.19 | Ensure sshd MaxSessions is configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.rhel8cis_sshd_config_file }}
     exists: true
     contents:
     - '/(?i)^\s*MaxSessions\s+"?([1-9]|10)"?\s*$/'

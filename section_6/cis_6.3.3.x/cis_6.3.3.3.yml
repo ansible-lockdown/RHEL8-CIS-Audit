@@ -5,10 +5,10 @@
 command:
   modify_sudolog_cnf:
     title: 6.3.3.3 | Ensure events that modify the sudo log file are collected | conf_check
-    exec: grep sudo_log /etc/audit/rules.d/*.rules
+    exec: grep -h sudo_log /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/^.*rules:-w {{ .Vars.rhel8cis_sudolog_location }} -p wa -k sudo_log_file/'
+    - '/^\s*-w {{ .Vars.rhel8cis_sudolog_location }} -p wa -k sudo_log_file/'
     meta:
       server: 2
       workstation: 2

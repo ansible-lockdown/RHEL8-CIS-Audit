@@ -5,12 +5,12 @@
 command:
   auditd_sessions_cnf:
     title: 6.3.3.11 | Ensure session initiation information is collected | conf check
-    exec: grep session /etc/audit/rules.d/*.rules
+    exec: grep -h session /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/^.*rules:-w /var/run/utmp -p wa -k session/'
-    - '/^.*rules:-w /var/log/wtmp -p wa -k session/'
-    - '/^.*rules:-w /var/log/btmp -p wa -k session/'
+    - '/^\s*-w /var/run/utmp -p wa -k session/'
+    - '/^\s*-w /var/log/wtmp -p wa -k session/'
+    - '/^\s*-w /var/log/btmp -p wa -k session/'
     meta:
       server: 2
       workstation: 2

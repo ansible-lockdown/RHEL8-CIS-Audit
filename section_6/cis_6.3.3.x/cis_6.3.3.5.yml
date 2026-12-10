@@ -5,17 +5,18 @@
 command:
   auditd_locale_cnf:
     title: 6.3.3.5 | Ensure events that modify the system's network environment are collected | conf check
-    exec: grep system-locale /etc/audit/rules.d/*.rules
+    exec: grep -h system-locale /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/^.*rules:-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale/'
-    - '/^.*rules:-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale/'
-    - '/^.*rules:-w /etc/issue -p wa -k system-locale/'
-    - '/^.*rules:-w /etc/issue.net -p wa -k system-locale/'
-    - '/^.*rules:-w /etc/hosts -p wa -k system-locale/'
-    - '/^.*rules:-w /etc/sysconfig/network -p wa -k system-locale/'
-    - '/^.*rules:-w /etc/sysconfig/network-scripts/ -p wa -k system-locale/'
-    - '/^.*rules:-w /etc/NetworkManager -p wa -k system-locale/'
+    - '/^\s*-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale/'
+    - '/^\s*-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale/'
+    - '/^\s*-w /etc/issue -p wa -k system-locale/'
+    - '/^\s*-w /etc/issue.net -p wa -k system-locale/'
+    - '/^\s*-w /etc/hosts -p wa -k system-locale/'
+    - '/^\s*-w /etc/hostname -p wa -k system-locale/'
+    - '/^\s*-w /etc/sysconfig/network -p wa -k system-locale/'
+    - '/^\s*-w /etc/sysconfig/network-scripts/ -p wa -k system-locale/'
+    - '/^\s*-w /etc/NetworkManager -p wa -k system-locale/'
     meta:
       server: 2
       workstation: 2
@@ -34,6 +35,7 @@ command:
     - '/^-w /etc/issue -p wa -k system-locale/'
     - '/^-w /etc/issue.net -p wa -k system-locale/'
     - '/^-w /etc/hosts -p wa -k system-locale/'
+    - '/^-w /etc/hostname -p wa -k system-locale/'
     - '/^-w /etc/sysconfig/network -p wa -k system-locale/'
     - '/^-w /etc/sysconfig/network-scripts -p wa -k system-locale/'
     - '/^-w /etc/NetworkManager -p wa -k system-locale/'

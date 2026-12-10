@@ -5,7 +5,7 @@
 file:
   sshd_maxstartups:
     title: 5.1.20 | Ensure sshd MaxStartups is configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.rhel8cis_sshd_config_file }}
     exists: true
     contents:
     - '/^\s*MaxStartups\s+10:30:60\s*$/'

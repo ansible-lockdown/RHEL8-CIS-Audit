@@ -5,7 +5,7 @@
 file:
   sshd_banner:
     title: 5.1.7 | Ensure sshd Banner is configured | sshd_default
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.rhel8cis_sshd_config_file }}
     exists: true
     contents:
     - '/^Banner /etc/issue.net/'

@@ -3,13 +3,21 @@
 {{ if .Vars.rhel8cis_desktop_required }}
   {{ if .Vars.rhel8cis_level_1 }}
     {{ if .Vars.rhel8cis_rule_1_8_6 }}
-file:
+command:
   gdm_xdmcp_disabled:
     title: 1.8.6 | Ensure XDMCP is not enabled
-    path: /etc/gdm/custom.conf
-    exists: true
-    contents:
-      match-regexp: '!/^\[xdmcp\]\nEnable\s*=\s*true/'
+    exec: |
+      set -o pipefail
+      l_file=/etc/gdm/custom.conf
+      if [ -f "$l_file" ]; then
+        l_out="$(sed -n '/\[xdmcp\]/,/\[/p' "$l_file" | grep -Psi -- '^\h*Enable\h*=\h*true\b')"
+        [ -n "$l_out" ] && echo "FAIL: XDMCP enabled in $l_file: $l_out"
+      fi
+      echo "check_done"
+    exit-status: 0
+    stdout:
+    - '/^check_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1
